@@ -1,0 +1,50 @@
+@import '../../styles/variables';
+@import '../../styles/typography';
+
+.hero-two-colunm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  background-color: $primary_black_color;
+  color: $neutral_700;
+
+  .hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    @media (max-width: 900px) {
+      display: block;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      line-height: 1.2;
+      max-width: 600px;
+
+      @media (max-width: 768px) {
+        font-size: 2rem;
+      }
+    }
+
+    .get-started-btn {
+      margin-top: 2rem;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      color: $primary_white_color;
+      background: linear-gradient(145deg, $primary_dark_color, $primary_medium_color);
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(138, 43, 226, 0.6);
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(138, 43, 226, 0.9);
+      }
+    }
+  }
+}

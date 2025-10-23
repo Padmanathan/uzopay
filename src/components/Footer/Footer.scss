@@ -1,0 +1,141 @@
+@import '../../styles/variables';
+@import '../../styles/typography';
+
+.footer {
+  background-color: $neutral_100;
+  color: $primary_white_color;
+  padding: 5rem 8%;
+
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-bottom: 2rem;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand {
+      flex: 1;
+      min-width: 250px;
+
+      h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        font-size: 0.95rem;
+        color: $neutral_200;
+        line-height: 1.6;
+      }
+
+      .social {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+
+        svg {
+          font-size: 1rem;
+          background-color: $neutral_600;
+          padding: 0.5rem;
+          border-radius: 50%;
+          cursor: pointer;
+          transition: background 0.3s ease;
+
+          &:hover {
+            background-color: $neutral_300;
+          }
+        }
+      }
+    }
+
+    .columns {
+      display: flex;
+      flex: 2;
+      flex-wrap: wrap;
+      gap: 2rem;
+
+      .column {
+        flex: 1;
+        min-width: 140px;
+
+        h4 {
+          margin-bottom: 1rem;
+          font-size: 1rem;
+        }
+
+        ul {
+          list-style: none;
+          padding: 0;
+
+          li {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: $neutral_500;
+            cursor: pointer;
+
+            &:hover {
+              color: $primary_white_color;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .bottom {
+    border-top: 1px solid $primary_grey_color;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    span {
+      color: $neutral_400;
+      font-size: 0.85rem;
+    }
+
+    .legal {
+      display: flex;
+      gap: 1rem;
+
+      a {
+        font-size: 0.85rem;
+        color: $neutral_100;
+        text-decoration: none;
+
+        &:hover {
+          color: $primary_white_color;
+        }
+      }
+    }
+
+    .scrollTop {
+      border-radius: 50%;
+      padding: 0.5rem;
+      cursor: pointer;
+      position: absolute;
+      right: 1rem;
+      opacity: .9;
+
+      svg {
+        font-size: 1rem;
+        color: $primary_white_color;
+      }
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}

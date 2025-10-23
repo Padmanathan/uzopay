@@ -1,0 +1,109 @@
+@import '../../styles/variables';
+@import '../../styles/typography';
+
+.hero-primary {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem  2rem  0 0;
+  min-height: 80vh;
+
+  .hero-content {
+    max-width: 50%;
+    flex: 1 1 450px;
+    padding: 5rem 8%;
+    &.hero-content-animate {
+      position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("../../img/Title-img.png") no-repeat right center / contain;
+      animation: electricMove 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px $primary_medium_color);
+      z-index: 0;
+      opacity: 0.2; // optional
+      background-size: 36%;
+      @media (max-width: 768px) {
+        display: none;
+      }
+    }    
+  }
+    .hero-title {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: $primary_white_color;
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: $primary_white_color;
+    }
+
+    .hero-button {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      background-color: $quaternary_light_one;
+      color: $primary_white_color;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+
+      &:hover {
+        background-color: $quaternary_light_one;
+      }
+    }
+  }
+
+  .hero-image-container {
+    max-width: 50%;
+    padding: 20px;
+    
+    .hero-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+        transition: opacity 0.5s ease-in-out;
+        
+        opacity: 0.5;
+        &:hover{
+          
+          opacity: 1;
+          
+        }
+    }
+  }
+
+  // Responsive
+  @media screen and (max-width: 1024px) {
+    flex-direction: column-reverse;
+    text-align: center;
+
+    .hero-content {
+      max-width: 100%;
+    }
+
+    .hero-image-container {
+      max-width: 80%;
+      margin-bottom: 2rem;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .hero-title {
+      font-size: 2rem;
+    }
+
+    .hero-description {
+      font-size: 1rem;
+    }
+
+    .hero-button {
+      width: 100%;
+    }
+  }
+}

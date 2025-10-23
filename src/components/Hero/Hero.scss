@@ -1,0 +1,131 @@
+@import '../../styles/variables';
+@import '../../styles/typography';
+
+.hero {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: radial-gradient(circle at top left, $quaternary_dark_color, $quaternary_medium_color);
+  color: $primary_white_color;
+  flex-wrap: wrap;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../../img/Hero-banner-right.png") no-repeat right center / contain;
+    z-index: 0;
+    opacity: 0.9; // optional
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 20px; /* pushes it below slightly */
+    right: 0;
+    width: 500px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(170, 0, 255, 0.6), transparent 70%);
+    filter: blur(30px);
+    z-index: 1;
+  }
+
+  &__content {
+    flex: 1 1 450px;    
+  padding: 5rem 8%;
+  }
+
+  &__badge {
+    display: inline-block;
+    background: rgba(102, 51, 255, 0.15);
+    border: 1px solid $primary_light_color;
+    border-radius: 25px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  &__title {
+    font-size: 2.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+
+    span {
+      color: $primary_light_color;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.1rem;
+    color: $neutral_700;
+    margin-bottom: 2rem;
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 1rem;
+  }
+
+  &__image {
+    flex: 1 1 400px;
+    position: relative;
+    text-align: center;
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 20px;
+      filter: drop-shadow(0 0 25px $primary_medium_color);
+      transform: scaleX(-1);
+    }
+
+    .hero__tag {
+      position: absolute;
+      background: transparent;
+      border: 1px solid rgba(150, 100, 255, 0.4);
+      padding: 0.4rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: $neutral_101;
+      backdrop-filter: blur(6px);
+      z-index: 999;
+
+      &--payout {
+        bottom: 35%;
+        left: 10%;
+      }
+
+      &--transaction {
+        top: 40%;
+        right: 5%;
+      }
+
+      &--sales {
+        top: 20%;
+        right: 0;
+      }
+    }
+  }
+
+  // Responsive design
+  @media (max-width: 900px) {
+    flex-direction: column;
+
+    &__content {
+      text-align: center;
+    }
+
+    &__buttons {
+      justify-content: center;
+    }
+
+    &__image {
+      margin-top: 2rem;
+    }
+  }
+}

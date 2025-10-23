@@ -1,0 +1,92 @@
+@import '../../styles/variables';
+@import '../../styles/typography';
+
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 5%;
+  background: radial-gradient(circle at 30% 30%, $neutral_100, $primary_black_color);
+  overflow: hidden;
+  position: relative;
+  padding: 5rem 8%;
+
+  // Optional subtle animated electric line
+  &::before {
+    content: "";
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $primary_medium_color, transparent);
+    animation: electricMove 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px $primary_medium_color);
+  }
+}
+
+@keyframes electricMove {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(50px);
+    opacity: 1;
+  }
+}
+
+
+.glow-text {
+  font-size: 3rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: $primary_white_color;
+  text-shadow:
+    0 0 10px $primary_dark_color,
+    0 0 20px $primary_light_color,
+    0 0 30px $primary_medium_color,
+    0 0 40px $primary_dark_color;
+  animation: neonPulse 2.5s ease-in-out infinite alternate;
+
+  span {
+    color: $primary_dark_color;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+}
+
+@keyframes neonPulse {
+  0% {
+    text-shadow:
+      0 0 5px $primary_dark_color,
+      0 0 10px $primary_light_color,
+      0 0 20px $primary_medium_color,
+      0 0 30px $primary_dark_color;
+    opacity: 0.8;
+  }
+  100% {
+    text-shadow:
+      0 0 20px $primary_dark_color,
+      0 0 40px $primary_light_color,
+      0 0 60px $primary_medium_color,
+      0 0 80px $primary_dark_color;
+    opacity: 1;
+  }
+}
+
+.typewriter-animation {
+  animation: 
+    typewriter 5s steps(50) 1s 1 normal both, 
+    blinkingCursor 500ms steps(50) infinite normal;
+}
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes blinkingCursor{
+  from { border-right-color: rgba(255,255,255,.75); }
+  to { border-right-color: transparent; }
+}
